@@ -1,0 +1,30 @@
+name: build-apk
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Decode keystore
+        env:
+          KS_B64: ${{ secrets.ZAFI_KEYSTORE_B64 }}
+        run: echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/zafi.p12"
+      - name: Build signed release APK
+        env:
+          ZAFI_KS_PASS: ${{ secrets.ZAFI_KS_PASS }}
+        run: |
+          export ZAFI_KEYSTORE="$RUNNER_TEMP/zafi.p12"
+          gradle assembleRelease --stacktrace
+      - name: Verify signature
+        run: |
+          APK=$(find app/build/outputs/apk/release -name '*.apk' | head -1)
+          echo "APK=$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" || \
+          $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --verbose --print-certs "$APK"
+          cp "$APK" zafi.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: zafi-apk, path: zafi.apk }
