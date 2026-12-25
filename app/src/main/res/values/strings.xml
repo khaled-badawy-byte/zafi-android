@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ZAFI | زافي</string>
+    <string name="sc_chat">كلم زافي</string>
+    <string name="sc_wallet">المحفظة والشحن</string>
+    <string name="sc_link">ربط الخدمات</string>
 </resources>

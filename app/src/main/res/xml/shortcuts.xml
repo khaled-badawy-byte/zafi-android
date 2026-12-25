@@ -1,17 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
     <shortcut android:shortcutId="chat" android:enabled="true" android:icon="@mipmap/ic_launcher"
-        android:shortcutShortLabel="كلم زافي" android:shortcutLongLabel="كلم زافي">
+        android:shortcutShortLabel="@string/sc_chat" android:shortcutLongLabel="@string/sc_chat">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="com.zafi.app"
             android:targetClass="com.zafi.app.MainActivity" android:data="zafi://open/chat" />
     </shortcut>
     <shortcut android:shortcutId="wallet" android:enabled="true" android:icon="@mipmap/ic_launcher"
-        android:shortcutShortLabel="المحفظة" android:shortcutLongLabel="المحفظة والشحن">
+        android:shortcutShortLabel="@string/sc_wallet" android:shortcutLongLabel="@string/sc_wallet">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="com.zafi.app"
             android:targetClass="com.zafi.app.MainActivity" android:data="zafi://open/wallet" />
     </shortcut>
     <shortcut android:shortcutId="link" android:enabled="true" android:icon="@mipmap/ic_launcher"
-        android:shortcutShortLabel="ربط الخدمات" android:shortcutLongLabel="ربط الخدمات">
+        android:shortcutShortLabel="@string/sc_link" android:shortcutLongLabel="@string/sc_link">
         <intent android:action="android.intent.action.VIEW" android:targetPackage="com.zafi.app"
             android:targetClass="com.zafi.app.MainActivity" android:data="zafi://open/link-services" />
     </shortcut>
