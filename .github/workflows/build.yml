@@ -30,5 +30,18 @@ jobs:
           "$BT/zipalign" -c -v 4 "$APK" | tail -3
           cp "$APK" zafi.apk
           sha256sum zafi.apk
+      - name: Emulator install and launch test
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            adb install -r zafi.apk
+            adb shell pm list packages | grep com.zafi.app
+            adb shell monkey -p com.zafi.app -c android.intent.category.LAUNCHER 1
+            sleep 8
+            adb shell pidof com.zafi.app
+            adb shell dumpsys package com.zafi.app | grep -E 'versionCode|versionName|firstInstallTime' | head -5
       - uses: actions/upload-artifact@v4
         with: { name: zafi-apk, path: zafi.apk }
