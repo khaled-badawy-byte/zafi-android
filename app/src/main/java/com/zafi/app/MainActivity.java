@@ -186,7 +186,7 @@ public class MainActivity extends AppCompatActivity {
         ws.setBuiltInZoomControls(false);
         ws.setSupportZoom(false);
         ws.setCacheMode(WebSettings.LOAD_DEFAULT);
-        ws.setUserAgentString(ws.getUserAgentString() + " ZAFI-Android/1.0");
+        ws.setUserAgentString(ws.getUserAgentString() + " ZAFI-Android/1.1");
 
         CookieManager cm = CookieManager.getInstance();
         cm.setAcceptCookie(true);

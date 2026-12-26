@@ -25,6 +25,10 @@ jobs:
           echo "APK=$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose --print-certs "$APK" || \
           $(ls $ANDROID_HOME/build-tools/*/apksigner | tail -1) verify --verbose --print-certs "$APK"
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          "$BT/aapt2" dump badging "$APK" | head -20
+          "$BT/zipalign" -c -v 4 "$APK" | tail -3
           cp "$APK" zafi.apk
+          sha256sum zafi.apk
       - uses: actions/upload-artifact@v4
         with: { name: zafi-apk, path: zafi.apk }

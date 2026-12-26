@@ -1,13 +1,13 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'com.zafi.app'
-    compileSdk 35
+    compileSdk 34
     defaultConfig {
         applicationId 'com.zafi.app'
-        minSdk 24
-        targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        minSdk 21
+        targetSdk 34
+        versionCode 2
+        versionName '1.1'
     }
     signingConfigs {
         release {
@@ -18,6 +18,10 @@ android {
                 keyAlias 'zafi'
                 keyPassword System.getenv('ZAFI_KS_PASS')
                 storeType 'PKCS12'
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+                enableV4Signing false
             }
         }
     }
