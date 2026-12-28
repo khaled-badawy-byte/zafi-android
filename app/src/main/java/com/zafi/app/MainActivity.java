@@ -105,7 +105,7 @@ public class MainActivity extends AppCompatActivity {
         int size = (int) (180 * getResources().getDisplayMetrics().density);
         l.addView(logo, new LinearLayout.LayoutParams(size, size));
         TextView t = new TextView(this);
-        t.setText("ZAFI | زافي");
+        t.setText("AZVIRA | أزفيرا");
         t.setTextSize(30);
         t.setTextColor(Color.parseColor("#9A3412"));
         t.setGravity(Gravity.CENTER);
