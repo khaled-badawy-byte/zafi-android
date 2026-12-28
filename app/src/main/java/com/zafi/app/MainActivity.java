@@ -150,7 +150,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private String urlFromIntent(Intent intent) {
-        if (intent == null) return BASE + "/";
+        if (intent == null) return BASE + "/#/chat";
         if (Intent.ACTION_SEND.equals(intent.getAction())) {
             String text = intent.getStringExtra(Intent.EXTRA_TEXT);
             if (text != null && !text.trim().isEmpty())
@@ -161,9 +161,9 @@ public class MainActivity extends AppCompatActivity {
             String path = data.getLastPathSegment();
             if ("wallet".equals(path)) return BASE + "/?open=wallet";
             if ("link-services".equals(path)) return BASE + "/link-services";
-            return BASE + "/";
+            return BASE + "/#/chat";
         }
-        return BASE + "/";
+        return BASE + "/#/chat";
     }
 
     @Override
